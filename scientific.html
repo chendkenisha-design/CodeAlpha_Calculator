@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Advanced Full-Screen Scientific/Mathematical Calculator with calculation history and modern glassmorphism UI design.">
+  <title>Scientific Calculator | Modern Web App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="scientific-style.css">
+</head>
+<body>
+  <!-- Animated Background Orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <main class="app-container">
+    <!-- Header Controls -->
+    <header class="app-header">
+      <h1 class="app-title">
+        <span class="title-icon">⊡</span> Scientific Calculator
+      </h1>
+      <div class="header-controls">
+        <a href="index.html" class="icon-btn link-btn" aria-label="Basic Calculator" title="Basic Mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="9" y1="3" x2="9" y2="21"/>
+            <line x1="15" y1="3" x2="15" y2="21"/>
+            <line x1="3" y1="9" x2="21" y2="9"/>
+            <line x1="3" y1="15" x2="21" y2="15"/>
+          </svg>
+        </a>
+        <button id="historyToggle" class="icon-btn" aria-label="Toggle history panel" title="History">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </button>
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark/light mode" title="Toggle Theme">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="calculator-wrapper">
+      <!-- History Panel (overlay on mobile, side-by-side on desktop) -->
+      <aside id="historyPanel" class="history-panel" aria-label="Calculation history">
+        <div class="history-header">
+          <h2>History</h2>
+          <button id="clearHistory" class="clear-history-btn" aria-label="Clear history" title="Clear All">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
+        </div>
+        <ul id="historyList" class="history-list">
+          <li class="history-empty">No calculations yet</li>
+        </ul>
+      </aside>
+
+      <!-- Calculator Body -->
+      <section class="calculator" aria-label="Calculator">
+        <!-- Display Screen -->
+        <div class="display">
+          <div class="display-top-row">
+            <span id="memoryIndicator" class="memory-indicator" style="display: none;">M</span>
+          </div>
+          <div id="expression" class="expression" aria-live="polite"></div>
+          <div id="result" class="result" aria-live="assertive">0</div>
+        </div>
+
+        <!-- Mode Selector for Mobile -->
+        <div class="mode-selector-mobile">
+          <button id="btn-mode-basic" class="mode-tab active" aria-label="Basic Mode">Basic</button>
+          <button id="btn-mode-sci" class="mode-tab" aria-label="Scientific Mode">Scientific</button>
+        </div>
+
+        <!-- Pads Container -->
+        <div class="pads-container">
+          <!-- Utility Pad (Scientific/Math keys) -->
+          <div class="scientific-pad" id="scientificPad">
+            <!-- Mobile sub-tabs header -->
+            <div class="sci-tabs-header">
+              <button id="tab-math" class="sci-tab active">Math</button>
+              <button id="tab-const" class="sci-tab">Memory & Const</button>
+            </div>
+            
+            <!-- Utility keys grid -->
+            <div class="sci-keys-grid">
+              <!-- Memory Keys (Const Tab) -->
+              <button class="btn btn-secondary key-const" data-action="memClear" id="btn-mc" title="Memory Clear (MC)">MC</button>
+              <button class="btn btn-secondary key-const" data-action="memRecall" id="btn-mr" title="Memory Recall (MR)">MR</button>
+              <button class="btn btn-secondary key-const" data-action="memAdd" id="btn-mplus" title="Memory Add (M+)">M+</button>
+              <button class="btn btn-secondary key-const" data-action="memSub" id="btn-msub" title="Memory Subtract (M-)">M-</button>
+              
+              <!-- Row 2 Keys -->
+              <button class="btn btn-secondary key-const" data-action="memStore" id="btn-ms" title="Memory Store (MS)">MS</button>
+              <button class="btn btn-scientific key-const" data-action="pi" id="btn-pi" title="Pi (π)">π</button>
+              <button class="btn btn-scientific key-const" data-action="e" id="btn-e" title="Euler's Constant (e)">e</button>
+              <button class="btn btn-scientific key-const" data-action="rand" id="btn-rand" title="Random Number (rand)">rand</button>
+              
+              <!-- Powers/Roots (Math Tab) -->
+              <button class="btn btn-scientific key-math" data-action="power" id="btn-power" title="Power (x^y)">x<sup>y</sup></button>
+              <button class="btn btn-scientific key-math" data-action="square" id="btn-square" title="Square (x²)">x²</button>
+              <button class="btn btn-scientific key-math" data-action="cube" id="btn-cube" title="Cube (x³)">x³</button>
+              <button class="btn btn-scientific key-math" data-action="reciprocal" id="btn-reciprocal" title="Reciprocal (1/x)">1/x</button>
+              
+              <!-- Roots & Modulo (Math Tab) -->
+              <button class="btn btn-scientific key-math" data-action="sqrt" id="btn-sqrt" title="Square Root (√)">√</button>
+              <button class="btn btn-scientific key-math" data-action="cbrt" id="btn-cbrt" title="Cube Root (³√)">³√</button>
+              <button class="btn btn-scientific key-math" data-action="yroot" id="btn-yroot" title="y-th Root (y√x)"><sup>y</sup>√x</button>
+              <button class="btn btn-scientific key-math" data-action="operator" data-value="%" id="btn-mod" title="Modulo (mod)">mod</button>
+              
+              <!-- Logs & Abs (Math Tab) -->
+              <button class="btn btn-scientific key-math" data-action="ln" id="btn-ln" title="Natural Log (ln)">ln</button>
+              <button class="btn btn-scientific key-math" data-action="log" id="btn-log" title="Common Log (log)">log</button>
+              <button class="btn btn-scientific key-math" data-action="fact" id="btn-fact" title="Factorial (x!)">x!</button>
+              <button class="btn btn-scientific key-math" data-action="abs" id="btn-abs" title="Absolute Value (abs)">abs</button>
+              
+              <!-- Trigonometry (Math Tab) -->
+              <button class="btn btn-scientific key-math" data-action="sin" id="btn-sin" title="Sine (sin)">sin</button>
+              <button class="btn btn-scientific key-math" data-action="cos" id="btn-cos" title="Cosine (cos)">cos</button>
+              <button class="btn btn-scientific key-math" data-action="tan" id="btn-tan" title="Tangent (tan)">tan</button>
+              <button class="btn btn-secondary key-math" data-action="angleMode" id="btn-angle-mode" title="Toggle Degrees/Radians">RAD</button>
+              
+              <!-- Powers of Base (Const Tab) -->
+              <button class="btn btn-scientific key-const" data-action="log2" id="btn-log2" title="Log Base 2 (log₂)">log₂</button>
+              <button class="btn btn-scientific key-const" data-action="exp" id="btn-exp" title="e^x">e<sup>x</sup></button>
+              <button class="btn btn-scientific key-const" data-action="pow10" id="btn-pow10" title="10^x">10<sup>x</sup></button>
+              <button class="btn btn-scientific key-const" data-action="pow2" id="btn-pow2" title="2^x">2<sup>x</sup></button>
+            </div>
+          </div>
+
+          <!-- Basic Pad -->
+          <div class="basic-pad">
+            <button class="btn btn-danger" data-action="clear" id="btn-clear" title="Clear (C / Escape)">C</button>
+            <button class="btn btn-danger" data-action="delete" id="btn-delete" title="Delete (⌫ / Backspace)">⌫</button>
+            <button class="btn btn-secondary" data-action="paren" data-value="(" id="btn-open-paren" title="Open Parenthesis">(</button>
+            <button class="btn btn-secondary" data-action="paren" data-value=")" id="btn-close-paren" title="Close Parenthesis">)</button>
+
+            <button class="btn btn-number" data-action="number" data-value="7" id="btn-7">7</button>
+            <button class="btn btn-number" data-action="number" data-value="8" id="btn-8">8</button>
+            <button class="btn btn-number" data-action="number" data-value="9" id="btn-9">9</button>
+            <button class="btn btn-operator" data-action="operator" data-value="/" id="btn-divide" title="Divide (÷)">÷</button>
+
+            <button class="btn btn-number" data-action="number" data-value="4" id="btn-4">4</button>
+            <button class="btn btn-number" data-action="number" data-value="5" id="btn-5">5</button>
+            <button class="btn btn-number" data-action="number" data-value="6" id="btn-6">6</button>
+            <button class="btn btn-operator" data-action="operator" data-value="*" id="btn-multiply" title="Multiply (×)">×</button>
+
+            <button class="btn btn-number" data-action="number" data-value="1" id="btn-1">1</button>
+            <button class="btn btn-number" data-action="number" data-value="2" id="btn-2">2</button>
+            <button class="btn btn-number" data-action="number" data-value="3" id="btn-3">3</button>
+            <button class="btn btn-operator" data-action="operator" data-value="-" id="btn-subtract" title="Subtract (−)">−</button>
+
+            <button class="btn btn-secondary" data-action="negate" id="btn-negate" title="Negate (+/−)">+/−</button>
+            <button class="btn btn-number" data-action="number" data-value="0" id="btn-0">0</button>
+            <button class="btn btn-number" data-action="decimal" id="btn-decimal" title="Decimal Point">.</button>
+            <button class="btn btn-operator" data-action="operator" data-value="+" id="btn-add" title="Add (+)">+</button>
+
+            <button class="btn btn-scientific" data-action="percent" id="btn-percent" title="Percentage (%)">%</button>
+            <button class="btn btn-equals" data-action="equals" id="btn-equals" title="Equals (= / Enter)">=</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Keyboard Shortcut Hint -->
+    <footer class="keyboard-hint">
+      <p>⌨ Keyboard supported · Numbers · Operators · Enter · Backspace · Escape</p>
+    </footer>
+  </main>
+
+  <script src="scientific-script.js"></script>
+</body>
+</html>
